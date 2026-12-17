@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Serdar Balcı, MD | Digital pathology projects · patoloji.dev</title>
+  <meta name="description" content="I build open-source tools and interactive learning resources for digital pathology, image analysis and clinical research.">
+  <link rel="canonical" href="https://www.patoloji.dev/">
+  <link rel="alternate" hreflang="en" href="https://www.patoloji.dev/">
+  <link rel="alternate" hreflang="tr" href="https://www.patoloji.dev/tr.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Serdar Balcı, MD | Digital pathology projects · patoloji.dev">
+  <meta property="og:description" content="I build open-source tools and interactive learning resources for digital pathology, image analysis and clinical research.">
+  <meta property="og:url" content="https://www.patoloji.dev/">
+  <meta property="og:image" content="https://www.patoloji.dev/media/atlas.webp">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" class="symbols" aria-hidden="true">
+  <symbol id="arrow-up-right" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol>
+  <symbol id="arrow-down" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z"/></symbol>
+  <symbol id="arrow-left" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></symbol>
+  <symbol id="arrow-right" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol>
+  <symbol id="arrow-up" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,117.66a8,8,0,0,1-11.32,0L136,59.31V216a8,8,0,0,1-16,0V59.31L61.66,117.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0l72,72A8,8,0,0,1,205.66,117.66Z"/></symbol>
+  <symbol id="globe" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24h0A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm88,104a87.61,87.61,0,0,1-3.33,24H174.16a157.44,157.44,0,0,0,0-48h38.51A87.61,87.61,0,0,1,216,128ZM102,168H154a115.11,115.11,0,0,1-26,45A115.27,115.27,0,0,1,102,168Zm-3.9-16a140.84,140.84,0,0,1,0-48h59.88a140.84,140.84,0,0,1,0,48ZM40,128a87.61,87.61,0,0,1,3.33-24H81.84a157.44,157.44,0,0,0,0,48H43.33A87.61,87.61,0,0,1,40,128ZM154,88H102a115.11,115.11,0,0,1,26-45A115.27,115.27,0,0,1,154,88Zm52.33,0H170.71a135.28,135.28,0,0,0-22.3-45.6A88.29,88.29,0,0,1,206.37,88ZM107.59,42.4A135.28,135.28,0,0,0,85.29,88H49.63A88.29,88.29,0,0,1,107.59,42.4ZM49.63,168H85.29a135.28,135.28,0,0,0,22.3,45.6A88.29,88.29,0,0,1,49.63,168Zm98.78,45.6a135.28,135.28,0,0,0,22.3-45.6h35.66A88.29,88.29,0,0,1,148.41,213.6Z"/></symbol>
+  <symbol id="github-logo" viewBox="0 0 256 256" fill="currentColor"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></symbol>
+  <symbol id="magnifying-glass" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol>
+  <symbol id="list" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></symbol>
+  <symbol id="x" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol>
+  <symbol id="plus" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol>
+  <symbol id="graduation-cap" viewBox="0 0 256 256" fill="currentColor"><path d="M251.76,88.94l-120-64a8,8,0,0,0-7.52,0l-120,64a8,8,0,0,0,0,14.12L32,117.87v48.42a15.91,15.91,0,0,0,4.06,10.65C49.16,191.53,78.51,216,128,216a130,130,0,0,0,48-8.76V240a8,8,0,0,0,16,0V199.51a115.63,115.63,0,0,0,27.94-22.57A15.91,15.91,0,0,0,224,166.29V117.87l27.76-14.81a8,8,0,0,0,0-14.12ZM128,200c-43.27,0-68.72-21.14-80-33.71V126.4l76.24,40.66a8,8,0,0,0,7.52,0L176,143.47v46.34C163.4,195.69,147.52,200,128,200Zm80-33.75a97.83,97.83,0,0,1-16,14.25V134.93l16-8.53ZM188,118.94l-.22-.13-56-29.87a8,8,0,0,0-7.52,14.12L171,128l-43,22.93L25,96,128,41.07,231,96Z"/></symbol>
+  <symbol id="file-text" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z"/></symbol>
+  <symbol id="book-open" viewBox="0 0 256 256" fill="currentColor"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="top">
+    <div class="wrap bar">
+      <a href="#top" class="brand" aria-label="patoloji.dev"><img width="36" height="36" src="favicon.svg" alt="">patoloji<span>.dev</span></a>
+      <nav id="navigation" aria-label="Main">
+        <a href="#projects">Projects</a>
+        <a href="#public">Public sites</a>
+        <a href="#about">About</a>
+      </nav>
+      <div class="tools">
+        <div class="language">
+          <svg class="icon" aria-hidden="true"><use href="#globe"/></svg>
+          <a lang="en" hreflang="en" href="index.html" aria-label="English" aria-current="page">EN</a>
+          <span aria-hidden="true">/</span>
+          <a lang="tr" hreflang="tr" href="tr.html" aria-label="Türkçe">TR</a>
+        </div>
+        <a class="github" href="https://github.com/sbalci" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#github-logo"/></svg><span>GitHub</span><svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+        <button type="button" class="menu" hidden aria-controls="navigation" aria-expanded="false" aria-label="Menu"><svg class="icon" aria-hidden="true"><use href="#list"/></svg><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="name">
+      <div class="wrap intro">
+        <div class="bio">
+          <p class="eyebrow">Pathologist &amp; researcher</p>
+          <h1 id="name">Serdar Balcı<em>, MD</em></h1>
+          <p class="lead">I build open-source tools and interactive learning resources for digital pathology, image analysis and clinical research.</p>
+          <div class="actions">
+            <a class="button primary" href="https://www.serdarbalci.com/">serdarbalci.com <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+            <a class="button" href="#projects">Explore projects <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
+          </div>
+        </div>
+        <figure aria-label="Virtual microscope">
+          <div class="scope">
+            <div class="dial">
+              <div class="field">
+                <img src="media/he2.webp" width="1016" height="1016" fetchpriority="high" alt="Gastric mucosa · H&amp;E">
+              </div>
+              <div class="lens" aria-hidden="true"></div>
+              <span class="reticle" aria-hidden="true"></span>
+            </div>
+            <div class="marks" aria-hidden="true"><i></i><i></i></div>
+          </div>
+          <figcaption>
+            <div class="captions" aria-live="polite" aria-atomic="true">
+              <a data-src="media/he2.webp" href="https://images.patolojiatlasi.com/lymphocytic-gastritis/HE.html"><b>H&amp;E</b> <span>Gastric mucosa</span> <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+              <a data-src="media/cd3.webp" href="https://images.patolojiatlasi.com/lymphocytic-gastritis/CD3.html" hidden><b>CD3</b> <span>Gastric mucosa</span> <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+              <a data-src="media/cd20.webp" href="https://images.patolojiatlasi.com/lymphocytic-gastritis/CD20.html" hidden><b>CD20</b> <span>Gastric mucosa</span> <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+              <a data-src="media/he.webp" href="https://images.patolojiatlasi.com/lymphocytic-gastritis/HE.html" hidden><b>H&amp;E</b> <span>Gastric surface</span> <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+              <a data-src="media/he3.webp" href="https://images.patolojiatlasi.com/lymphocytic-gastritis/HE.html" hidden><b>H&amp;E</b> <span>Surface detail</span> <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+            </div>
+            <div class="slide-nav" hidden>
+              <button type="button" aria-label="Previous field"><svg class="icon" aria-hidden="true"><use href="#arrow-left"/></svg></button>
+              <button type="button" aria-label="Next field"><svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></button>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="wrap section" id="projects" aria-labelledby="project-heading">
+      <h2 id="project-heading">Selected projects</h2>
+      <ul class="featured" role="list">
+        <li>
+          <a href="https://www.histopathologyatlas.com/">
+            <div class="cover"><img src="media/atlas.webp" alt="" width="960" height="480"></div>
+            <h3>Histopathology Atlas <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></h3>
+            <p>Examine whole slides in a virtual microscope and compare stains from the same case.</p>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.serdarbalci.com/ClinicoPathJamoviModule/">
+            <div class="cover"><img src="media/clinicopath.webp" alt="" width="960" height="480"></div>
+            <h3>ClinicoPath <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></h3>
+            <p>Use R and jamovi to build clinical tables, plot survival curves and assess diagnostic accuracy.</p>
+          </a>
+        </li>
+        <li>
+          <a href="https://atolye.patoloji.dev/en/">
+            <div class="cover"><img src="media/qupath.webp" alt="" width="960" height="480"></div>
+            <h3>QuPath Workshop <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></h3>
+            <p>Set up QuPath, annotate tissue and count cells with guided exercises on digital slides.</p>
+          </a>
+        </li>
+      </ul>
+      <div class="resources">
+        <section>
+          <h3><svg class="icon" aria-hidden="true"><use href="#book-open"/></svg>Atlases &amp; notes</h3>
+          <ul role="list">
+            <li><a href="https://www.patolojiatlasi.com/"><span><span lang="tr">Patoloji Atlası</span><small>patolojiatlasi.com</small></span><svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></li>
+            <li><a href="https://www.patolojinotlari.com/"><span><span lang="tr">Patoloji Notları</span><small>patolojinotlari.com</small></span><svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></li>
+            <li><a href="https://www.parapathology.com/"><span><span lang="en">(Para) Pathology</span><small>parapathology.com</small></span><svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></li>
+          </ul>
+        </section>
+        <section>
+          <h3><svg class="icon" aria-hidden="true"><use href="#file-text"/></svg>Pathology informatics</h3>
+          <ul role="list">
+            <li><a href="https://www.serdarbalci.com/patoloji-ve-bilisim/"><span><span>Pathology &amp; Informatics</span><small>Course notes in Turkish</small></span><svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></li>
+            <li><a href="https://lens.patoloji.app/"><span><span>PathologyLens Pro</span><small>lens.patoloji.app</small></span><svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></li>
+            <li><a href="https://github.com/patolojiatlasi/atlas-mcp"><span><span>Atlas MCP</span><small>GitHub · patolojiatlasi/atlas-mcp</small></span><svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></li>
+          </ul>
+        </section>
+        <section>
+          <h3><svg class="icon" aria-hidden="true"><use href="#graduation-cap"/></svg>Workshops &amp; videos</h3>
+          <ul role="list">
+            <li><a href="https://ai-workshop.patoloji.dev/en/"><span><span>AI for pathologists</span><small>ai-workshop.patoloji.dev</small></span><svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></li>
+            <li><a href="https://eyeballing.patoloji.dev/en/"><span><span>Visual calibration</span><small>eyeballing.patoloji.dev</small></span><svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></li>
+            <li><a href="https://www.youtube.com/@SERDARBALCIMD"><span><span>Serdar Balcı on YouTube</span><small>@SERDARBALCIMD</small></span><svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></li>
+          </ul>
+        </section>
+      </div>
+      <button type="button" class="button more-button" aria-expanded="false" aria-controls="more" hidden>
+        <span>More projects</span><span>Show fewer</span><svg class="icon" aria-hidden="true"><use href="#plus"/></svg>
+      </button>
+      <ul id="more" role="list">
+        <li><a href="https://www.serdarbalci.com/patolojiatlasi-QuPath/">QuPath Atlas extension <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></li>
+        <li><a href="https://github.com/sbalci/qupath-extension-workshop">QuPath workshop extension <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></li>
+        <li><a href="https://github.com/sbalci/histopathology-template">Histopathology research template <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></li>
+        <li><a href="https://www.serdarbalci.com/patoloji-ders-notlari/">Pathology lecture notes (Turkish) <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></li>
+        <li><a href="https://www.serdarbalci.com/jsurvival/">jsurvival <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></li>
+        <li><a href="https://www.serdarbalci.com/jjstatsplot/">jjstatsplot <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></li>
+        <li><a href="https://www.serdarbalci.com/meddecide/">meddecide <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></li>
+        <li><a href="https://www.serdarbalci.com/ClinicoPathDescriptives/">ClinicoPathDescriptives <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></li>
+        <li><a href="https://github.com/sbalci/MyRCodesForDataAnalysis">My R code for data analysis <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></li>
+        <li><a href="https://www.serdarbalci.com/bibliometrics/">Bibliometrics <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></li>
+      </ul>
+    </section>
+    <section class="wrap section directory" id="directory" aria-labelledby="directory-heading">
+      <div class="directory-head" id="public">
+        <h2 id="directory-heading">Site directory</h2>
+        <search hidden>
+          <label for="site-search"><svg class="icon" aria-hidden="true"><use href="#magnifying-glass"/></svg><span class="sr-only">Search sites</span>
+            <input id="site-search" type="search" placeholder="Search sites" autocomplete="off">
+          </label>
+        </search>
+      </div>
+      <ul class="destinations" role="list">
+        <li data-hosts="atolye.patoloji.dev">
+          <a href="https://atolye.patoloji.dev/en/">
+            <span>QuPath workshop<small>atolye.patoloji.dev</small></span><svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg>
+          </a>
+          <p>Prepare for the workshop with sample slides and a first cell count.</p>
+        </li>
+        <li data-hosts="ai-workshop.patoloji.dev yapayzeka.patoloji.dev">
+          <a href="https://ai-workshop.patoloji.dev/en/">
+            <span>AI for pathologists<small>ai-workshop.patoloji.dev</small></span><svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg>
+          </a>
+          <p>Try nucleus segmentation and test how data leakage affects a model.</p>
+          <a class="alias" href="https://yapayzeka.patoloji.dev/tr/" aria-label="yapayzeka.patoloji.dev">yapayzeka</a>
+        </li>
+        <li data-hosts="eyeballing.patoloji.dev gozkarari.patoloji.dev">
+          <a href="https://eyeballing.patoloji.dev/en/">
+            <span>Visual calibration<small>eyeballing.patoloji.dev</small></span><svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg>
+          </a>
+          <p>Estimate cell counts and staining percentages, then compare with known values.</p>
+          <a class="alias" href="https://gozkarari.patoloji.dev/tr/" aria-label="gozkarari.patoloji.dev">gozkarari</a>
+        </li>
+        <li data-hosts="noro.patoloji.dev">
+          <a href="https://noro.patoloji.dev/">
+            <span>Neuropathology education<small>noro.patoloji.dev</small></span><svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg>
+          </a>
+          <p>Explore teaching cases, virtual slides and course announcements in Turkish.</p>
+        </li>
+        <li data-hosts="pathologyskills.patoloji.dev">
+          <a href="https://pathologyskills.patoloji.dev/">
+            <span>Pathology Skills Collection<small>pathologyskills.patoloji.dev</small></span><svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg>
+          </a>
+          <p>Browse reusable Claude skills for pathology reporting and research.</p>
+        </li>
+        <li data-hosts="reportskill.patoloji.dev">
+          <a href="https://reportskill.patoloji.dev/">
+            <span>Pathology Report Checker<small>reportskill.patoloji.dev</small></span><svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg>
+          </a>
+          <p>Explore a Claude skill for reviewing the structure of surgical pathology reports.</p>
+        </li>
+      </ul>
+      <p id="result" role="status" class="sr-only"></p>
+      <p id="empty" hidden>No matches in this list. <button type="button">Clear search</button></p>
+    </section>
+    <section class="wrap section about" id="about" aria-labelledby="about-heading">
+      <img src="media/serdar-balci.webp" width="720" height="480" loading="lazy" alt="Serdar Balcı in Istanbul">
+      <div>
+        <h2 id="about-heading">About me</h2>
+        <p>I’m an associate professor of pathology in Istanbul, Türkiye. My research focuses on gastrointestinal and pancreatobiliary pathology. I develop tools that let colleagues explore digital slides, teach with real cases and analyze their own research data.</p>
+        <div class="profiles">
+          <a href="https://www.serdarbalci.com/links/">Contact <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+          <a href="https://www.serdarbalci.com/cv/">Curriculum vitae <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+          <a href="https://orcid.org/0000-0002-7852-3851">ORCID <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+          <a href="https://www.linkedin.com/in/serdar-balci-md-pathologist/">LinkedIn <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a href="#top" class="brand" aria-label="patoloji.dev"><img width="36" height="36" src="favicon.svg" alt="">patoloji<span>.dev</span></a>
+      <p>© Serdar Balcı · For education and research only.</p>
+      <a href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#arrow-up"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

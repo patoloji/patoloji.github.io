@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" fill="#a32d62">
+  <circle cx="22" cy="22" r="5.1"/>
+  <g id="cells">
+    <ellipse cx="22" cy="7" rx="6.2" ry="7" transform="rotate(20 22 7)"/>
+    <ellipse cx="35" cy="14.5" rx="6" ry="7" transform="rotate(80 35 14.5)"/>
+    <ellipse cx="35" cy="29.5" rx="6.2" ry="7" transform="rotate(140 35 29.5)"/>
+  </g>
+  <use href="#cells" transform="rotate(180 22 22)"/>
+</svg>
