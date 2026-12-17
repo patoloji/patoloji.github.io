@@ -67,7 +67,6 @@
     --tick: #c1acb8;
     --point: #655264;
   }
-  .brand img { filter: brightness(1.85) saturate(.75); }
 }
 * { box-sizing: border-box; }
 body, h1, h2, h3, p, ul, figure { margin: 0; }

@@ -1,9 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" fill="#a32d62">
-  <circle cx="22" cy="22" r="5.1"/>
-  <g id="cells">
-    <ellipse cx="22" cy="7" rx="6.2" ry="7" transform="rotate(20 22 7)"/>
-    <ellipse cx="35" cy="14.5" rx="6" ry="7" transform="rotate(80 35 14.5)"/>
-    <ellipse cx="35" cy="29.5" rx="6.2" ry="7" transform="rotate(140 35 29.5)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <title>patoloji.dev</title>
+  <style>
+    .glass { fill: #a02c61 }
+    .sample { fill: #fff }
+    .label { fill: #e37ba6 }
+    @media (prefers-color-scheme: dark) {
+      .glass { fill: #ffa7cb }
+      .sample { fill: #351729 }
+      .label { fill: #cb6394 }
+    }
+  </style>
+  <g transform="rotate(45 24 24)">
+    <path class="label" d="M13 11V5a4 4 0 0 1 4-4h14a4 4 0 0 1 4 4v6z"/>
+    <path class="glass" d="M13 14h22v29a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4z"/>
+    <path class="sample" d="M17 29c0-5 4-8 8-8 5 0 7 4 7 8 0 5-3 10-9 10-5 0-6-5-6-10Z"/>
+    <circle class="glass" cx="23.7" cy="31" r="3.6"/>
   </g>
-  <use href="#cells" transform="rotate(180 22 22)"/>
 </svg>
