@@ -1,12 +1,12 @@
 // Offline smoke test for the generated, unminified static pages. Run after build.mjs.
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { publicSites, siteURL, featured, resources, more } from './sites.mjs';
+import { publicSites, siteURL, featured, resources } from './sites.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = file => readFileSync(new URL(file, root), 'utf8');
 const assets = new Set();
-const highlights = featured.concat(resources.flatMap(group => group.links));
+const entries = resources.flatMap(group => group.links);
 const values = (text, pattern) => Array.from(text.matchAll(pattern), m => m[1]);
 assert.equal(read('CNAME').trim(), 'www.patoloji.dev');
 
@@ -25,38 +25,37 @@ for (const [lang, file] of [['en', 'index.html'], ['tr', 'tr.html']]) {
   }
   const links = values(html, /<a\s[^>]*?href="([^"]+)"/g);
   const local = (en, tr) => lang === 'tr' && tr ? tr : en;
-  const projects = highlights.map(p => local(...p.href)).concat(more.map(p => p[2]));
-  assert.equal(new Set(projects).size, projects.length, 'Duplicate project URL');
-  for (const url of ['https://www.serdarbalci.com/', 'https://www.serdarbalci.com/links/', ...projects]) {
-    assert.ok(links.includes(url), `Missing ${url} in ${file}`);
-  }
+  const home = 'https://www.serdarbalci.com/';
+  assert.equal(links.filter(url => url === home).length, 1);
+  assert.ok(html.split('<footer>')[1]?.includes(`href="${home}"`));
+  assert.doesNotMatch(html, /#about\b|class="profiles"|orcid\.org|linkedin\.com|youtube\.com\/@|\/(?:cv|links)\/"|github\.com\/[^/"]+\/?"/i);
+  assert.doesNotMatch(html.split('<footer>')[0].replace(/href="[^"]*"/g, ''), /serdar|balc[ıi]/i);
+  assert.ok(html.includes('<meta property="og:title" content="') && html.includes('<h1 id="topic">'));
 
-  // Check the initial project section independently of the directory and expanded list.
-  const initial = html.split('id="projects"')[1].split('<ul id="more"')[0];
-  const direct = values(initial, /<a\s[^>]*?href="([^"]+)"/g);
-  assert.deepEqual(direct, highlights.map(p => local(...p.href)), file);
-  for (const url of [
-    'https://www.parapathology.com/', 'https://www.patolojinotlari.com/',
-    'https://www.patolojiatlasi.com/', 'https://www.histopathologyatlas.com/',
-    'https://www.serdarbalci.com/ClinicoPathJamoviModule/', 'https://www.youtube.com/@SERDARBALCIMD',
-    siteURL(local('atolye/en/', 'atolye/')), siteURL(local('eyeballing/en/', 'gozkarari/tr/')),
-    siteURL(local('ai-workshop/en/', 'yapayzeka/tr/')),
-  ]) {
-    assert.ok(direct.includes(url), `Missing direct link to ${url} in ${file}`);
-  }
-  const directory = html.split('id="directory"')[1]?.split('</section>')[0];
+  const featuredSection = html.split('id="projects"')[1].split('</section>')[0];
+  const primary = values(featuredSection, /<a\s[^>]*?href="([^"]+)"/g);
+  assert.deepEqual(primary, featured.map(p => local(...p.href)), file);
+  const directory = html.split('id="directory"')[1]?.split('</main>')[0];
   assert.ok(directory && directory.includes('id="public"'), file);
-  const expected = publicSites.flatMap(([, , en, tr]) => {
-    const primary = siteURL(local(en, tr));
-    if (!tr || new URL(siteURL(en)).host === new URL(siteURL(tr)).host) return [primary];
-    return [primary, siteURL(local(tr, en))];
-  });
   const actual = values(directory, /<a\s[^>]*?href="([^"]+)"/g);
-  assert.equal(new Set(actual).size, actual.length, `Duplicate site URL in ${file}`);
-  assert.deepEqual(actual, expected, `Unexpected directory destinations in ${file}`);
+  const expected = entries.flatMap(({href}) => lang === 'tr' ? [...href].reverse() : href);
+  assert.equal(new Set(actual).size, actual.length, `Duplicate directory URL in ${file}`);
+  assert.deepEqual(actual, expected, `Unexpected directory links in ${file}`);
+  assert.equal(values(directory, /class="(resource-link)"/g).length, entries.length);
+
+  for (const url of [
+    ...primary, 'https://www.parapathology.com/', 'https://www.patolojinotlari.com/',
+    'https://www.patolojiatlasi.com/', 'https://www.histopathologyatlas.com/',
+    'https://www.serdarbalci.com/ClinicoPathJamoviModule/',
+    'https://www.youtube.com/channel/UCNETdP9kH4iOis3F4glLIMw',
+    ...publicSites.flatMap(([, , en, tr]) => [en, tr].filter(Boolean).map(siteURL)),
+  ]) {
+    assert.ok(actual.includes(url), `Missing resource ${url} in ${file}`);
+  }
 
   // Include alternate hosts and searchable metadata, even when a link is hidden.
-  const allowedHosts = new Set(['www.patoloji.dev', ...expected.map(url => new URL(url).host)]);
+  const allowedHosts = new Set(['www.patoloji.dev', ...publicSites.flatMap(([, , en, tr]) =>
+    [en, tr].filter(Boolean).map(path => new URL(siteURL(path)).host))]);
   for (const host of html.match(/[a-z0-9-]+\.patoloji\.dev/gi) ?? []) {
     assert.ok(allowedHosts.has(host), `Unlisted site in ${file}`);
   }
@@ -68,4 +67,4 @@ for (const url of values(css, /url\(\s*["']?([^"')\s]+)/g)) {
 }
 const missing = [...assets].filter(file => !existsSync(new URL(file, root)));
 assert.deepEqual(missing, [], 'Missing local assets');
-console.log(`Both languages passed. Checked ${assets.size} assets, ${highlights.length} highlights, ${more.length} additional links and ${publicSites.length} directory entries per page.`);
+console.log(`Both languages passed. Checked ${assets.size} assets, ${entries.length} resources in ${resources.length} groups and ${featured.length} highlights per page.`);

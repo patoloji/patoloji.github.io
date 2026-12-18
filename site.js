@@ -27,38 +27,55 @@ document.addEventListener('click', event => {
 });
 mobile.addEventListener('change', () => setMenu(false));
 
-const more = select('#more');
-const expand = select('.more-button');
-expand.hidden = false;
-more.hidden = true;
-expand.addEventListener('click', () => {
-  more.hidden = !more.hidden;
-  expand.setAttribute('aria-expanded', String(!more.hidden));
-  if (!more.hidden) expand.scrollIntoView({block: 'start'});
-});
-
-// Keep every destination accessible when JavaScript is disabled.
+// Build the index from the same links that visitors can follow without JavaScript.
 const input = select('#site-search');
 const result = select('#result');
-const sites = document.querySelectorAll('.destinations li');
 const normalize = value => value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replaceAll('ı','i');
-function filterSites() {
-  const query = normalize(input.value.trim());
+const groups = [...document.querySelectorAll('.resources section')].map(section => {
+  const topic = section.querySelector('h3').textContent;
+  const entries = [...section.querySelectorAll('li')].map(item => {
+    const hosts = [...item.querySelectorAll('a')].map(a => a.hostname);
+    const text = [topic, item.dataset.terms, item.querySelector('small').textContent, ...hosts].join(' ');
+    return { item, key: normalize(text) };
+  });
+  return { section, entries };
+});
+
+function filterResources() {
+  const words = normalize(input.value.trim()).split(/\s+/);
   let count = 0;
-  for (const item of sites) {
-    item.hidden = !normalize(item.textContent + ' ' + item.dataset.hosts).includes(query);
-    if (!item.hidden) count++;
+  for (const {section, entries} of groups) {
+    let matches = 0;
+    for (const {item, key} of entries) {
+      item.hidden = !words.every(word => key.includes(word));
+      if (!item.hidden) matches++;
+    }
+    section.hidden = matches === 0;
+    count += matches;
   }
   select('#empty').hidden = count !== 0;
-  result.textContent = turkish ? `${count} site bulundu.` : `${count} ${count === 1 ? 'site' : 'sites'} found.`;
+  result.textContent = turkish ? `${count} kaynak bulundu.` : `${count} ${count === 1 ? 'resource' : 'resources'} found.`;
+}
+
+function clearFilter() {
+  if (!input.value) return;
+  input.value = '';
+  filterResources();
 }
 select('search').hidden = false;
-input.addEventListener('input', filterSites);
+input.addEventListener('input', filterResources);
 select('#empty button').addEventListener('click', () => {
-  input.value = '';
-  filterSites();
+  clearFilter();
   input.focus();
 });
+// Restore a hidden group before the browser follows a topic link.
+for (const link of document.querySelectorAll('nav a, .actions a[href^="#"]')) {
+  link.addEventListener('click', clearFilter);
+}
+window.addEventListener('hashchange', () => {
+  if (groups.some(({section}) => '#' + section.id === location.hash)) clearFilter();
+});
+window.addEventListener('pageshow', filterResources);
 for (const link of document.querySelectorAll('.language a')) {
   const sync = () => { link.hash = document.getElementById(location.hash.slice(1)) ? location.hash : ''; };
   sync();

@@ -1,6 +1,6 @@
 # patoloji.dev
 
-Serdar Balcı’s portfolio for digital pathology, medical education and open-source research software. It includes English and Turkish pages, an interactive microscope and a searchable directory of public sites.
+A bilingual directory of digital pathology atlases, courses, videos, image analysis software and statistical tools. The virtual microscope links directly to the original teaching slides.
 
 ## Preview and publish
 
@@ -20,13 +20,12 @@ git diff --check
 
 The build writes both HTML files. The offline check covers both languages, main and project links, the public site list, alternative domains, fragment targets, assets and the custom domain.
 
-The featured atlas follows the page language. The other edition, both notebooks, workshop companions and YouTube channel are available directly below the featured projects.
+The featured atlas follows the page language. Both editions appear in the resource directory. Search covers all six topics, titles in both languages and linked domains. All resources remain available with JavaScript disabled.
 
-Directory membership is a snapshot of anonymous entry-point checks on 17 December 2026. Six public destinations use eight hostnames. For new entries, use a stable entry URL and verify its behavior while signed out. Never add private records, sign-in challenge URLs or access tokens to the page.
+Directory membership is a snapshot of anonymous entry-point checks on 17 December 2026. Six patoloji.dev resources use eight hostnames. For new entries, use a stable entry URL and verify its behavior while signed out. Never add private records, sign-in challenge URLs or access tokens to the page.
 
 ## Credits
 
-- Biography, portrait and project links come from [Serdar Balcı’s website](https://www.serdarbalci.com/) and [CV](https://www.serdarbalci.com/cv/). The portrait is a WebP rendition of the existing public profile photograph.
-- The magnifier uses five fields from Serdar Balcı's [lymphocytic gastritis teaching case](https://images.patolojiatlasi.com/lymphocytic-gastritis/all.html) in the [Histopathology Atlas](https://www.histopathologyatlas.com/). The web previews use display contrast and saturation adjustments. Follow each caption to examine the original whole slide. The fields are independent views, not registered regions or calibrated measurements.
+- The magnifier uses five fields from the [lymphocytic gastritis teaching case](https://images.patolojiatlasi.com/lymphocytic-gastritis/all.html) in the [Histopathology Atlas](https://www.histopathologyatlas.com/). The web previews use display contrast and saturation adjustments. Follow each caption to examine the original whole slide. The fields are independent views, not registered regions or calibrated measurements.
 - The three project covers are AI-generated illustrations. They do not represent case material or research results.
 - [DM Sans](fonts/dm-sans-OFL.txt) and [Newsreader](fonts/newsreader-OFL.txt) are locally hosted under the SIL Open Font License. [Phosphor icons](media/phosphor-license.txt) are included under the MIT license.
