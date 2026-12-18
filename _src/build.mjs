@@ -21,16 +21,20 @@ function page(lang) {
   const searchLabel = t('Search all resources', 'Tüm kaynaklarda ara');
   const atlas = featured.find(project => project.image === 'atlas');
   const maxRows = Math.max(...resources.map(group => group.links.length)) + 1;
-  const resourceLink = ({name, href, detail}) => {
+  // Titles and summaries carry the meaning. The adjacent illustrations are decorative.
+  const thumbnail = image => `<img class="thumbnail" src="media/${image}.webp" width="224" height="224" loading="lazy" alt="">`;
+  const resourceLink = ({image, name, href, detail}) => {
     const url = t(...href);
     const alternate = href.length > 1 ? href[tr ? 0 : 1] : null;
     const language = tr ? 'en' : 'tr';
     const label = t(...name);
+    const descriptionId = `description-${image.split('/').pop()}`;
     const other = alternate ? `<a class="alias" hreflang="${language}" href="${alternate}"
-            aria-label="${language.toUpperCase()} · ${t(...name)}">${language.toUpperCase()}</a>` : '';
+            aria-label="${language.toUpperCase()} · ${label}" aria-describedby="${descriptionId}">${language.toUpperCase()}</a>` : '';
     return `<li data-terms="${name.join(' ')}">
           <a class="resource-link" href="${url}">
-            <span>${label}<small>${t(...detail)}</small></span>${external}
+            ${thumbnail(image)}
+            <span><strong>${label} ${external}</strong><small id="${descriptionId}">${t(...detail)}</small></span>
           </a>${other}
         </li>`;
   };
@@ -135,7 +139,10 @@ function page(lang) {
     <div class="wrap">
       ${brand}
       <p>${t('For education and research only.','Yalnızca eğitim ve araştırma amaçlıdır.')}</p>
-      <a href="https://www.serdarbalci.com/">serdarbalci.com ${external}</a>
+      <a class="website" href="https://www.serdarbalci.com/">
+        ${thumbnail('resources/website')}
+        <span>serdarbalci.com ${external}<small>${t('More articles and talks on pathology.', 'Patoloji üzerine diğer yazılar ve sunumlar.')}</small></span>
+      </a>
       <a href="#top">${t('Back to top','Yukarı dön')} ${icon('arrow-up')}</a>
     </div>
   </footer>`;

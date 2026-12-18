@@ -17,7 +17,7 @@ for (const [lang, file] of [['en', 'index.html'], ['tr', 'tr.html']]) {
 
   const ids = values(html, /\sid="([^"]+)"/g);
   assert.equal(new Set(ids).size, ids.length, `Duplicate id in ${file}`);
-  for (const ref of values(html, /(?:\shref="#|\saria-(?:labelledby|controls)=")([^"]*)"/g)) {
+  for (const ref of values(html, /(?:\shref="#|\saria-(?:labelledby|describedby|controls)=")([^"]*)"/g)) {
     assert.ok(ids.includes(ref), `Missing anchor or symbol #${ref} in ${file}`);
   }
   for (const ref of values(html, /\s(?:data-src|src|href)="([^"#]+)"/g)) {
@@ -43,6 +43,17 @@ for (const [lang, file] of [['en', 'index.html'], ['tr', 'tr.html']]) {
   assert.deepEqual(actual, expected, `Unexpected directory links in ${file}`);
   assert.equal(values(directory, /class="(resource-link)"/g).length, entries.length);
 
+  const cards = values(directory, /<a class="resource-link"[^>]*>([\s\S]*?)<\/a>/g);
+  const pictures = new Set();
+  for (const [i, entry] of entries.entries()) {
+    const image = `media/${entry.image}.webp`;
+    assert.ok(cards[i].includes(`src="${image}"`), `Missing thumbnail for ${entry.name[0]}`);
+    assert.ok(entry.detail[lang === 'tr' ? 1 : 0]?.trim(), `Missing description for ${entry.name[0]}`);
+    assert.ok(cards[i].includes(`>${local(...entry.detail)}</small>`), `Wrong description in ${file}`);
+    pictures.add(image);
+  }
+  assert.equal(pictures.size, entries.length, 'Each directory entry needs a distinct image');
+  assert.match(html, /<a class="website"[^>]*>\s*<img [^>]*>\s*<span>[^]*?<small>[^<]+<\/small><\/span>/);
   for (const url of [
     ...primary, 'https://www.parapathology.com/', 'https://www.patolojinotlari.com/',
     'https://www.patolojiatlasi.com/', 'https://www.histopathologyatlas.com/',

@@ -20,6 +20,8 @@ git diff --check
 
 The build writes both HTML files. The offline check covers both languages, main and project links, the public site list, alternative domains, fragment targets, assets and the custom domain.
 
+Every directory entry has an illustration and a short description in English and Turkish. To add an entry, put a square WebP in [media/resources](media/resources) and pass its path without the media prefix or extension as the first argument to `link` or `site`. For example, `resources/calibration` loads `media/resources/calibration.webp`. The two language links for each workshop share one description and illustration on each page.
+
 The featured atlas follows the page language. Both editions appear in the resource directory. Search covers all six topics, titles in both languages and linked domains. All resources remain available with JavaScript disabled.
 
 Directory membership is a snapshot of anonymous entry-point checks on 17 December 2026. Six patoloji.dev resources use eight hostnames. For new entries, use a stable entry URL and verify its behavior while signed out. Never add private records, sign-in challenge URLs or access tokens to the page.
@@ -27,5 +29,5 @@ Directory membership is a snapshot of anonymous entry-point checks on 17 Decembe
 ## Credits
 
 - The magnifier uses five fields from the [lymphocytic gastritis teaching case](https://images.patolojiatlasi.com/lymphocytic-gastritis/all.html) in the [Histopathology Atlas](https://www.histopathologyatlas.com/). The web previews use display contrast and saturation adjustments. Follow each caption to examine the original whole slide. The fields are independent views, not registered regions or calibrated measurements.
-- The three project covers are AI-generated illustrations. They do not represent case material or research results.
+- The three featured covers and the directory thumbnails are AI-generated illustrations. The slide images in the virtual microscope come from the teaching case linked above.
 - [DM Sans](fonts/dm-sans-OFL.txt) and [Newsreader](fonts/newsreader-OFL.txt) are locally hosted under the SIL Open Font License. [Phosphor icons](media/phosphor-license.txt) are included under the MIT license.

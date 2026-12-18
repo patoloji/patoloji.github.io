@@ -2,23 +2,23 @@
 // Only link to the entry points. Never store user identities, login URLs or sign-in tokens here.
 export const publicSites = [
   ['QuPath workshop', 'QuPath atölyesi', 'atolye/en/', 'atolye/',
-    'Prepare for the workshop with sample slides and a first cell count.',
-    'Örnek lamlarla ilk hücre sayımınızı yaparak atölyeye hazırlanın.'],
+    'Install QuPath and try your first cell count on sample slides.',
+    'QuPath’i kurun ve örnek lamlarda ilk hücre sayımınızı yapın.'],
   ['AI for pathologists', 'Patologlar için yapay zekâ', 'ai-workshop/en/', 'yapayzeka/tr/',
-    'Try nucleus segmentation and test how data leakage affects a model.',
-    'Çekirdek bölütlemeyi deneyin ve veri sızıntısının modeli nasıl etkilediğini görün.'],
+    'Train a model in your browser to classify slides or segment nuclei.',
+    'Tarayıcıda lamları sınıflandıran veya çekirdekleri ayıran bir model eğitin.'],
   ['Visual calibration', 'Göz kararı kalibrasyonu', 'eyeballing/en/', 'gozkarari/tr/',
-    'Estimate cell counts and staining percentages, then compare with known values.',
-    'Hücre sayısını ve boyanma yüzdesini tahmin edip gerçek değerlerle karşılaştırın.'],
+    'Estimate Ki-67 on simulated slides and check the actual percentage.',
+    'Benzetim görüntülerinde Ki-67 oranını tahmin edip gerçek oranla karşılaştırın.'],
   ['Neuropathology education', 'Nöropatoloji eğitimi', 'noro', null,
-    'Explore teaching cases, virtual slides and course announcements in Turkish.',
-    'Eğitim olgularını, dijital lamları ve kurs duyurularını inceleyin.'],
+    'Explore brain pathology cases and virtual slides in Turkish.',
+    'Nöropatoloji olgularını ve dijital lamları inceleyin.'],
   ['Pathology Skills Collection', 'Patoloji becerileri koleksiyonu', 'pathologyskills', null,
     'Browse reusable Claude skills for pathology reporting and research.',
     'Patoloji raporları ve araştırmalar için hazırlanan Claude becerilerini inceleyin.'],
   ['Pathology Report Checker', 'Patoloji raporu denetleyicisi', 'reportskill', null,
-    'Explore a Claude skill for reviewing the structure of surgical pathology reports.',
-    'Cerrahi patoloji raporlarının yapısını incelemeye yönelik Claude becerisini keşfedin.'],
+    'Review the structure of surgical pathology reports with a Claude skill.',
+    'Claude becerisiyle cerrahi patoloji raporlarının yapısını inceleyin.'],
 ];
 
 export function siteURL(path) {
@@ -51,84 +51,107 @@ export const featured = [
 ];
 
 // A single directory entry can have separate English and Turkish entry points.
-function site(path) {
+function site(image, path) {
   const [en, tr, primary, alternate, text, ozet] = publicSites.find(item => item[2] === path);
-  return { name: [en, tr], href: [primary, alternate].filter(Boolean).map(siteURL), detail: [text, ozet] };
+  return { image, name: [en, tr], href: [primary, alternate].filter(Boolean).map(siteURL), detail: [text, ozet] };
 }
 
-function link(url, name, en, tr) {
-  return { name: Array.isArray(name) ? name : [name], href: [url], detail: [en, tr] };
+function link(image, url, name, en, tr) {
+  return { image, name: Array.isArray(name) ? name : [name], href: [url], detail: [en, tr] };
 }
 
 export const resources = [
   {
     id: 'atlases', title: ['Atlases &amp; notes', 'Atlaslar ve notlar'], icon: 'book-open',
     links: [
-      link('https://www.histopathologyatlas.com/', 'Histopathology Atlas',
-        'Explore whole slides by organ in English.', 'İngilizce atlasta organlara göre dijital lamları inceleyin.'),
-      link('https://www.patolojiatlasi.com/', 'Patoloji Atlası',
-        'Read case notes and view slides in Turkish.', 'Türkçe olgu notlarını okuyun ve lamları inceleyin.'),
-      link('https://www.patolojinotlari.com/', 'Patoloji Notları',
-        'Turkish lectures and laboratory material.', 'Ders notları ve laboratuvar preparatları.'),
-      link('https://www.parapathology.com/', '(Para) Pathology',
-        'Notes on pathology and research methods.', 'Patoloji ve araştırma yöntemleri üzerine notlar.'),
-      link('https://www.serdarbalci.com/patoloji-ders-notlari/', ['Pathology lectures', 'Patoloji Ders Notları'],
-        'Pathology lecture notes in Turkish.', 'Konu başlıklarına göre patoloji dersleri.'),
+      link('resources/histopathology-atlas', 'https://www.histopathologyatlas.com/', 'Histopathology Atlas',
+        'Browse whole slides by organ and compare stains in the English atlas.',
+        'İngilizce atlasta organlara göre lamları ve farklı boyaları inceleyin.'),
+      link('resources/patoloji-atlasi', 'https://www.patolojiatlasi.com/', 'Patoloji Atlası',
+        'Read Turkish case notes alongside slides you can pan and zoom.',
+        'Olgu notlarını okuyun, dijital lamları büyüterek inceleyin.'),
+      link('resources/patoloji-notlari', 'https://www.patolojinotlari.com/', 'Patoloji Notları',
+        'Find Turkish course notes and the slides used in lab sessions.',
+        'Ders notlarına ve laboratuvarda kullanılan preparatlara ulaşın.'),
+      link('resources/parapathology', 'https://www.parapathology.com/', '(Para) Pathology',
+        'Explore notes on pathology, research tools and reading lists.',
+        'Patoloji notlarını, araştırma araçlarını ve okuma listelerini inceleyin.'),
+      link('resources/lectures', 'https://www.serdarbalci.com/patoloji-ders-notlari/', ['Pathology lectures', 'Patoloji Ders Notları'],
+        'Study inflammation and tumors with English and Turkish lecture notes.',
+        'İnflamasyon ve tümörler üzerine Türkçe ve İngilizce ders notlarını okuyun.'),
     ],
   },
   {
     id: 'courses', title: ['Courses &amp; videos', 'Kurslar ve videolar'], icon: 'graduation-cap',
     links: [
-      site('atolye/en/'), site('ai-workshop/en/'), site('eyeballing/en/'), site('noro'),
-      link('https://www.youtube.com/channel/UCNETdP9kH4iOis3F4glLIMw', ['Pathology on YouTube', 'YouTube videoları'],
-        'Watch QuPath demonstrations and jamovi tutorials.', 'QuPath ve jamovi uygulamalarını izleyin.'),
+      site('resources/qupath', 'atolye/en/'),
+      site('resources/ai-workshop', 'ai-workshop/en/'),
+      site('resources/calibration', 'eyeballing/en/'),
+      site('resources/neuropathology', 'noro'),
+      link('resources/videos', 'https://www.youtube.com/channel/UCNETdP9kH4iOis3F4glLIMw', ['Pathology on YouTube', 'YouTube videoları'],
+        'Follow QuPath demonstrations and jamovi tutorials on video.',
+        'QuPath ve jamovi uygulamalarını adım adım izleyin.'),
     ],
   },
   {
     id: 'statistics', title: ['Clinical statistics', 'Klinik istatistik'], icon: 'flask',
     links: [
-      link('https://www.serdarbalci.com/ClinicoPathJamoviModule/', 'ClinicoPath',
-        'Analyze clinical and pathology data in jamovi.', 'Klinik ve patoloji verilerini jamovi ile analiz edin.'),
-      link('https://www.serdarbalci.com/jsurvival/', 'jsurvival',
-        'Estimate survival and compare patient groups.', 'Sağkalımı tahmin edin ve hasta gruplarını karşılaştırın.'),
-      link('https://www.serdarbalci.com/jjstatsplot/', 'jjstatsplot',
-        'Plot data with statistical comparisons.', 'İstatistiksel karşılaştırmaları grafiklerle gösterin.'),
-      link('https://www.serdarbalci.com/meddecide/', 'meddecide',
-        'Assess diagnostic accuracy and agreement.', 'Tanısal doğruluğu ve gözlemciler arası uyumu değerlendirin.'),
-      link('https://www.serdarbalci.com/ClinicoPathDescriptives/', 'ClinicoPathDescriptives',
-        'Build summary tables for clinical studies.', 'Klinik çalışmalar için özet tablolar oluşturun.'),
+      link('resources/clinicopath', 'https://www.serdarbalci.com/ClinicoPathJamoviModule/', 'ClinicoPath',
+        'Analyze clinical data and pathology findings in jamovi.',
+        'Klinik verileri ve patoloji bulgularını jamovi ile analiz edin.'),
+      link('resources/jsurvival', 'https://www.serdarbalci.com/jsurvival/', 'jsurvival',
+        'Plot Kaplan–Meier curves and compare survival across groups.',
+        'Kaplan–Meier eğrileri çizin ve grupların sağkalımını karşılaştırın.'),
+      link('resources/jjstatsplot', 'https://www.serdarbalci.com/jjstatsplot/', 'jjstatsplot',
+        'Visualize group differences and correlations in jamovi.',
+        'Grup farklarını ve korelasyonları jamovi ile görselleştirin.'),
+      link('resources/meddecide', 'https://www.serdarbalci.com/meddecide/', 'meddecide',
+        'Measure diagnostic accuracy and agreement between observers.',
+        'Tanısal doğruluğu ve gözlemciler arası uyumu ölçün.'),
+      link('resources/descriptives', 'https://www.serdarbalci.com/ClinicoPathDescriptives/', 'ClinicoPathDescriptives',
+        'Summarize patient characteristics in tables by study group.',
+        'Hasta özelliklerini çalışma gruplarına göre tablolarla özetleyin.'),
     ],
   },
   {
     id: 'tools', title: ['Imaging tools', 'Görüntüleme araçları'], icon: 'microscope',
     links: [
-      link('https://www.serdarbalci.com/patolojiatlasi-QuPath/', ['QuPath Atlas extension', 'QuPath Atlas eklentisi'],
-        'Open teaching slides from the atlas in QuPath.', 'Atlastaki eğitim lamlarını QuPath’te açın.'),
-      link('https://github.com/sbalci/qupath-extension-workshop', ['QuPath workshop extension', 'QuPath atölye eklentisi'],
-        'Use workshop scripts from the QuPath menu.', 'Atölye betiklerini QuPath menüsünden çalıştırın.'),
-      link('https://lens.patoloji.app/', 'PathologyLens Pro',
-        'Open the web app for pathology images.', 'Patoloji görüntüleri için web uygulamasını açın.'),
-      link('https://github.com/patolojiatlasi/atlas-mcp', 'Atlas MCP',
-        'Search both atlases from an MCP client.', 'MCP istemcisinden iki atlasta da arama yapın.'),
+      link('resources/qupath-atlas', 'https://www.serdarbalci.com/patolojiatlasi-QuPath/', ['QuPath Atlas extension', 'QuPath Atlas eklentisi'],
+        'Browse atlas slides in QuPath without downloading entire files.',
+        'Lam dosyalarının tamamını indirmeden atlası QuPath’te inceleyin.'),
+      link('resources/qupath-extension', 'https://github.com/sbalci/qupath-extension-workshop', ['QuPath workshop extension', 'QuPath atölye eklentisi'],
+        'Count cells, measure Ki-67 and export results in QuPath.',
+        'QuPath’te hücreleri sayın, Ki-67 oranını ölçün ve sonuçları dışa aktarın.'),
+      link('resources/pathology-lens', 'https://lens.patoloji.app/', 'PathologyLens Pro',
+        'Zoom in, take three photos in a burst or record video.',
+        'Yakınlaştırın, art arda üç fotoğraf çekin veya video kaydedin.'),
+      link('resources/atlas-mcp', 'https://github.com/patolojiatlasi/atlas-mcp', 'Atlas MCP',
+        'Find slides by diagnosis, organ or stain in ChatGPT or Claude.',
+        'ChatGPT veya Claude’da tanı, organ ya da boyaya göre lam arayın.'),
     ],
   },
   {
     id: 'informatics', title: ['Pathology informatics', 'Patoloji bilişimi'], icon: 'file-text',
     links: [
-      link('https://www.serdarbalci.com/patoloji-ve-bilisim/', ['Pathology &amp; informatics', 'Patoloji ve Bilişim'],
-        'Course notes on digital tools in Turkish.', 'Dijital araçlar üzerine ders notları.'),
-      site('pathologyskills'), site('reportskill'),
+      link('resources/informatics', 'https://www.serdarbalci.com/patoloji-ve-bilisim/', ['Pathology &amp; informatics', 'Patoloji ve Bilişim'],
+        'Read a Turkish introduction to digital pathology and AI.',
+        'Dijital patoloji ve yapay zekâya giriş yazısını okuyun.'),
+      site('resources/skills', 'pathologyskills'),
+      site('resources/report-checker', 'reportskill'),
     ],
   },
   {
     id: 'research', title: ['Research methods', 'Araştırma yöntemleri'], icon: 'magnifying-glass',
     links: [
-      link('https://github.com/sbalci/histopathology-template', ['Histopathology template', 'Histopatoloji şablonu'],
-        'Start a histopathology research project.', 'Bir histopatoloji araştırma projesi başlatın.'),
-      link('https://github.com/sbalci/MyRCodesForDataAnalysis', ['Data analysis in R', 'R ile veri analizi'],
-        'Browse R scripts for working with data.', 'Veri analizi için R betiklerini inceleyin.'),
-      link('https://www.serdarbalci.com/bibliometrics/', ['Bibliometrics', 'Bibliyometri'],
-        'Analyze pathology publications using PubMed data.', 'Patoloji yayınlarını PubMed verileriyle inceleyin.'),
+      link('resources/template', 'https://github.com/sbalci/histopathology-template', ['Histopathology template', 'Histopatoloji şablonu'],
+        'Adapt an R Markdown template for histopathology research.',
+        'R Markdown şablonunu histopatoloji araştırmanıza uyarlayın.'),
+      link('resources/r-analysis', 'https://github.com/sbalci/MyRCodesForDataAnalysis', ['Data analysis in R', 'R ile veri analizi'],
+        'Explore reusable R scripts for analyzing research data.',
+        'Araştırma verilerini analiz etmek için R betiklerini inceleyin.'),
+      link('resources/bibliometrics', 'https://www.serdarbalci.com/bibliometrics/', ['Bibliometrics', 'Bibliyometri'],
+        'Use PubMed data to study trends in pathology publications.',
+        'PubMed verileriyle patoloji yayınlarındaki eğilimleri inceleyin.'),
     ],
   },
 ];
