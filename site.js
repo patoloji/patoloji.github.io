@@ -135,3 +135,101 @@ field.addEventListener('keydown', event => {
   const [dx,dy] = moves[event.key];
   magnify(x+dx,y+dy);
 });
+
+// Resource links stay ordinary anchors. Only an explicit preview loads Three.js.
+const preview = select('#model-viewer');
+if (preview?.showModal) {
+  const canvas = preview.querySelector('canvas');
+  const cover = preview.querySelector('img');
+  const help = select('#model-help');
+  const toolbar = select('.model-controls');
+  const models = {
+    atlas: ['Illustration of three slides with H&E staining.', 'H&E ile boyanmış üç lamın temsili görünümü.'],
+    clinicopath: ['Example chart with simulated values.', 'Örnek verilerle oluşturulmuş grafik.'],
+    qupath: ['Model of a microscope objective.', 'Mikroskop objektifi modeli.'],
+  };
+  const scripts = new Map();
+  let active;
+  let session = 0;
+
+  function load(name) {
+    if (!scripts.has(name)) {
+      const script = document.createElement('script');
+      script.src = 'media/3d/' + name + '.js';
+      scripts.set(name, new Promise((resolve, reject) => {
+        script.onload = resolve;
+        script.onerror = () => {
+          scripts.delete(name);
+          script.remove();
+          reject(new Error('Preview unavailable'));
+        };
+        document.head.append(script);
+      }));
+    }
+    return scripts.get(name);
+  }
+
+  function stop() {
+    session++;
+    active?.dispose();
+    active = null;
+    canvas.hidden = toolbar.hidden = true;
+    cover.hidden = false;
+  }
+
+  function fallback() {
+    stop();
+    help.textContent = turkish
+      ? '3B görünüm açılamadı. Kaynağı aşağıdaki bağlantıdan inceleyebilirsiniz.'
+      : '3D is unavailable. You can still open the resource below.';
+  }
+
+  async function show(button) {
+    stop();
+    const ticket = session;
+    const id = button.dataset.model;
+    const card = button.closest('li');
+    const title = card.querySelector('h3').textContent.trim();
+    preview.dataset.scene = id;
+    cover.src = card.querySelector('img').src;
+    select('#model-title').textContent = title;
+    select('#model-copy').textContent = models[id][Number(turkish)];
+    canvas.setAttribute('aria-label', select('#model-copy').textContent);
+    preview.querySelector('a').href = card.querySelector('a').href;
+    help.textContent = turkish ? '3B model yükleniyor…' : 'Loading 3D model…';
+    preview.showModal();
+
+    try {
+      if (!window.DecompressionStream || !window.WebGL2RenderingContext ||
+          !canvas.getContext('webgl2', { alpha: true, antialias: true })) return fallback();
+      await Promise.all([load('viewer'), load(id)]);
+      if (ticket !== session || !preview.open) return;
+      const model = await window.patoloji3D.decode(id);
+      if (ticket !== session || !preview.open) return;
+      active = window.patoloji3D.display(canvas, model, id);
+      cover.hidden = true;
+      canvas.hidden = toolbar.hidden = false;
+      active.resize();
+      help.textContent = turkish
+        ? 'Sürükleyerek veya ok tuşlarıyla döndürün. İki parmakla ya da + ve − ile yakınlaştırıp uzaklaştırın.'
+        : 'Drag or use the arrow keys to rotate. Pinch or use + and − to zoom.';
+    } catch {
+      if (ticket === session && preview.open) fallback();
+    }
+  }
+
+  preview.addEventListener('close', () => { if (!preview.open) stop(); });
+  canvas.addEventListener('webglcontextlost', () => { if (preview.open) fallback(); });
+  toolbar.addEventListener('click', event => active?.move(event.target.closest('button')?.dataset.view));
+  canvas.addEventListener('keydown', event => {
+    const keys = { ArrowLeft:'left', ArrowRight:'right', ArrowDown:'down', ArrowUp:'up',
+      Home:'reset', '+':'in', '=':'in', '-':'out' };
+    if (event.ctrlKey || event.metaKey || event.altKey || !Object.hasOwn(keys, event.key)) return;
+    event.preventDefault();
+    active?.move(keys[event.key]);
+  });
+  for (const button of document.querySelectorAll('.preview-button')) {
+    button.hidden = false;
+    button.addEventListener('click', () => show(button));
+  }
+}

@@ -111,6 +111,9 @@ function page(lang) {
             <h3>${t(...name)} ${external}</h3>
             <p>${t(...copy)}</p>
           </a>
+          <button class="preview-button" type="button" hidden data-model="${image}" aria-haspopup="dialog" aria-controls="model-viewer">
+            ${icon('cube')}${t('View in 3D','3B incele')}<span class="sr-only"> · ${t(...name)}</span>
+          </button>
         </li>`).join('\n        ')}
       </ul>
     </section>
@@ -145,7 +148,31 @@ function page(lang) {
       </a>
       <a href="#top">${t('Back to top','Yukarı dön')} ${icon('arrow-up')}</a>
     </div>
-  </footer>`;
+  </footer>
+  <dialog id="model-viewer" closedby="any" aria-labelledby="model-title">
+    <div class="model-header">
+      <h2 id="model-title"></h2>
+      <form method="dialog"><button aria-label="${t('Close preview','Ön izlemeyi kapat')}" autofocus>${icon('x')}</button></form>
+    </div>
+    <div class="model-stage">
+      <img src="media/atlas.webp" alt="" width="960" height="480">
+      <canvas tabindex="0" hidden role="group" aria-describedby="model-help"></canvas>
+      <div class="model-controls" hidden>
+        <button type="button" data-view="left" aria-label="${t('Rotate left','Sola döndür')}">${icon('arrow-left')}</button>
+        <button type="button" data-view="right" aria-label="${t('Rotate right','Sağa döndür')}">${icon('arrow-right')}</button>
+        <button type="button" data-view="reset">${t('Reset','Sıfırla')}</button>
+        <button type="button" data-view="out" aria-label="${t('Zoom out','Uzaklaştır')}">${icon('minus')}</button>
+        <button type="button" data-view="in" aria-label="${t('Zoom in','Yakınlaştır')}">${icon('plus')}</button>
+      </div>
+    </div>
+    <div class="model-info">
+      <div>
+        <p id="model-copy"></p>
+        <p id="model-help" role="status"></p>
+      </div>
+      <a class="button">${t('Open resource','Kaynağı aç')} ${external}</a>
+    </div>
+  </dialog>`;
   const sprite = symbols.split('\n').filter(line => used.has(line.match(/id="([^"]+)"/)?.[1])).join('\n');
   return `<!doctype html>
 <html lang="${lang}">

@@ -1,6 +1,7 @@
 // Offline smoke test for the generated, unminified static pages. Run after build.mjs.
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
 import { publicSites, siteURL, featured, resources } from './sites.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -9,6 +10,21 @@ const assets = new Set();
 const entries = resources.flatMap(group => group.links);
 const values = (text, pattern) => Array.from(text.matchAll(pattern), m => m[1]);
 assert.equal(read('CNAME').trim(), 'www.patoloji.dev');
+assets.add('media/3d/viewer.js');
+assets.add('media/3d/three-license.txt');
+for (const { image } of featured) {
+  const path = 'media/3d/' + image + '.js';
+  assets.add(path);
+  const source = read(path);
+  const data = source.match(/^\(window\.patolojiModels \?\?= \{\}\)\.(\w+) = "([A-Za-z0-9+/=]+)";\s*$/);
+  assert.equal(data?.[1], image, 'Incorrect model wrapper for ' + path);
+  const glb = gunzipSync(Buffer.from(data[2], 'base64'));
+  assert.equal(glb.toString('ascii', 0, 4), 'glTF');
+  assert.equal(glb.readUInt32LE(8), glb.length);
+  const model = JSON.parse(glb.toString('utf8', 20, 20 + glb.readUInt32LE(12)));
+  assert.ok(model.meshes?.length, path);
+  assert.ok([...model.buffers, ...(model.images ?? [])].every(item => !item.uri), path);
+}
 
 for (const [lang, file] of [['en', 'index.html'], ['tr', 'tr.html']]) {
   const html = read(file);
@@ -35,6 +51,10 @@ for (const [lang, file] of [['en', 'index.html'], ['tr', 'tr.html']]) {
   const featuredSection = html.split('id="projects"')[1].split('</section>')[0];
   const primary = values(featuredSection, /<a\s[^>]*?href="([^"]+)"/g);
   assert.deepEqual(primary, featured.map(p => local(...p.href)), file);
+  assert.deepEqual(values(featuredSection, /data-model="([^"]+)"/g), featured.map(p => p.image));
+  assert.doesNotMatch(featuredSection, /<a [^>]+>(?:(?!<\/a>)[\s\S])*<button/);
+  assert.doesNotMatch(html, /<script [^>]*src="media\/3d\//, '3D must load only on request');
+  assert.ok(html.includes('<dialog id="model-viewer"'));
   const directory = html.split('id="directory"')[1]?.split('</main>')[0];
   assert.ok(directory && directory.includes('id="public"'), file);
   const actual = values(directory, /<a\s[^>]*?href="([^"]+)"/g);

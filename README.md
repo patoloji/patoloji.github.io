@@ -26,8 +26,26 @@ The featured atlas follows the page language. Both editions appear in the resour
 
 Directory membership is a snapshot of anonymous entry-point checks on 17 December 2026. Six patoloji.dev resources use eight hostnames. For new entries, use a stable entry URL and verify its behavior while signed out. Never add private records, sign-in challenge URLs or access tokens to the page.
 
+## 3D previews
+
+Each featured link opens its website directly. A separate button opens a model. Drag or use the arrow keys on the canvas to rotate it. Pinch, scroll or use the zoom buttons to change the scale. Home resets the view and Escape closes it.
+
+The viewer loads only the selected model and the local Three.js bundle on demand. Each model is a compressed, self-contained glTF file wrapped in a classic script so the preview also works from a local folder. Browsers without WebGL 2 or gzip stream support retain the cover image and link. The directory works with JavaScript disabled.
+
+The generated files under `media/3d/` are committed. To change a model or the renderer, use Blender 5.2 and Node.js 18+ with npm. Run these commands from the repository root with Blender on the executable search path.
+
+```sh
+npm ci --prefix _src/viewer --ignore-scripts
+npm run build --prefix _src/viewer
+node _src/build.mjs
+node _src/check.mjs
+```
+
+Alternatively, pass the Blender executable path as the first argument to `node _src/viewer/build.mjs`. The build runs the three Python scripts in background Blender sessions and bundles [viewer.mjs](_src/viewer/viewer.mjs) with esbuild. Check each preview, close it, then verify the adjacent resource links in both languages.
+
 ## Credits
 
 - The magnifier uses five fields from the [lymphocytic gastritis teaching case](https://images.patolojiatlasi.com/lymphocytic-gastritis/all.html) in the [Histopathology Atlas](https://www.histopathologyatlas.com/). The web previews use display contrast and saturation adjustments. Follow each caption to examine the original whole slide. The fields are independent views, not registered regions or calibrated measurements.
 - The three featured covers and the directory thumbnails are AI-generated illustrations. The slide images in the virtual microscope come from the teaching case linked above.
+- The Blender models are illustrative. The slide model uses tinted regions of one public H&E field (`he2.webp`) for its three sections. The chart uses simulated values. The viewer includes [Three.js](media/3d/three-license.txt) under the MIT license.
 - [DM Sans](fonts/dm-sans-OFL.txt) and [Newsreader](fonts/newsreader-OFL.txt) are locally hosted under the SIL Open Font License. [Phosphor icons](media/phosphor-license.txt) are included under the MIT license.
