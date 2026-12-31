@@ -53,11 +53,12 @@ export const featured = [
 // A single directory entry can have separate English and Turkish entry points.
 function site(image, path) {
   const [en, tr, primary, alternate, text, ozet] = publicSites.find(item => item[2] === path);
-  return { image, name: [en, tr], href: [primary, alternate].filter(Boolean).map(siteURL), detail: [text, ozet] };
+  const lang = alternate ? 'both' : (path === 'noro' ? 'tr' : 'en');
+  return { image, name: [en, tr], href: [primary, alternate].filter(Boolean).map(siteURL), detail: [text, ozet], lang };
 }
 
-function link(image, url, name, en, tr) {
-  return { image, name: Array.isArray(name) ? name : [name], href: [url], detail: [en, tr] };
+function link(image, url, name, en, tr, lang = 'en') {
+  return { image, name: Array.isArray(name) ? name : [name], href: [url], detail: [en, tr], lang };
 }
 
 export const resources = [
@@ -69,16 +70,16 @@ export const resources = [
         'İngilizce atlasta organlara göre lamları ve farklı boyaları inceleyin.'),
       link('resources/patoloji-atlasi', 'https://www.patolojiatlasi.com/', 'Patoloji Atlası',
         'Read Turkish case notes alongside slides you can pan and zoom.',
-        'Olgu notlarını okuyun, dijital lamları büyüterek inceleyin.'),
+        'Olgu notlarını okuyun, dijital lamları büyüterek inceleyin.', 'tr'),
       link('resources/patoloji-notlari', 'https://www.patolojinotlari.com/', 'Patoloji Notları',
         'Find Turkish course notes and the slides used in lab sessions.',
-        'Ders notlarına ve laboratuvarda kullanılan preparatlara ulaşın.'),
+        'Ders notlarına ve laboratuvarda kullanılan preparatlara ulaşın.', 'tr'),
       link('resources/parapathology', 'https://www.parapathology.com/', '(Para) Pathology',
         'Explore notes on pathology, research tools and reading lists.',
         'Patoloji notlarını, araştırma araçlarını ve okuma listelerini inceleyin.'),
       link('resources/lectures', 'https://www.serdarbalci.com/patoloji-ders-notlari/', ['Pathology lectures', 'Patoloji Ders Notları'],
         'Study inflammation and tumors with English and Turkish lecture notes.',
-        'İnflamasyon ve tümörler üzerine Türkçe ve İngilizce ders notlarını okuyun.'),
+        'İnflamasyon ve tümörler üzerine Türkçe ve İngilizce ders notlarını okuyun.', 'both'),
     ],
   },
   {
@@ -90,7 +91,7 @@ export const resources = [
       site('resources/neuropathology', 'noro'),
       link('resources/videos', 'https://www.youtube.com/channel/UCNETdP9kH4iOis3F4glLIMw', ['Pathology on YouTube', 'YouTube videoları'],
         'Follow QuPath demonstrations and jamovi tutorials on video.',
-        'QuPath ve jamovi uygulamalarını adım adım izleyin.'),
+        'QuPath ve jamovi uygulamalarını adım adım izleyin.', 'both'),
     ],
   },
   {
@@ -100,8 +101,8 @@ export const resources = [
         'Analyze clinical data and pathology findings in jamovi.',
         'Klinik verileri ve patoloji bulgularını jamovi ile analiz edin.'),
       link('resources/jsurvival', 'https://www.serdarbalci.com/jsurvival/', 'jsurvival',
-        'Plot Kaplan–Meier curves and compare survival across groups.',
-        'Kaplan–Meier eğrileri çizin ve grupların sağkalımını karşılaştırın.'),
+        'Plot Kaplan-Meier curves and compare survival across groups.',
+        'Kaplan-Meier eğrileri çizin ve grupların sağkalımını karşılaştırın.'),
       link('resources/jjstatsplot', 'https://www.serdarbalci.com/jjstatsplot/', 'jjstatsplot',
         'Visualize group differences and correlations in jamovi.',
         'Grup farklarını ve korelasyonları jamovi ile görselleştirin.'),
@@ -135,7 +136,7 @@ export const resources = [
     links: [
       link('resources/informatics', 'https://www.serdarbalci.com/patoloji-ve-bilisim/', ['Pathology &amp; informatics', 'Patoloji ve Bilişim'],
         'Read a Turkish introduction to digital pathology and AI.',
-        'Dijital patoloji ve yapay zekâya giriş yazısını okuyun.'),
+        'Dijital patoloji ve yapay zekâya giriş yazısını okuyun.', 'tr'),
       site('resources/skills', 'pathologyskills'),
       site('resources/report-checker', 'reportskill'),
     ],
